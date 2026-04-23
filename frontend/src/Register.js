@@ -1,5 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
+import API from "./api";
+
 
 function Register() {
   const [name, setName] = useState("");
@@ -8,10 +10,11 @@ function Register() {
 
   const register = async () => {
     try {
-      await axios.post(
-        "https://lost-found-app-1-8s9o.onrender.com/api/register",
-        { name, email, password }
-      );
+      await axios.post(`${API}/api/register`, {
+  name,
+  email,
+  password
+})
 
       alert("Registered Successfully");
       window.location.href = "/";
