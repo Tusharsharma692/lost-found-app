@@ -8,11 +8,10 @@ function Register() {
 
   const register = async () => {
     try {
-      await axios.post("http://localhost:5000/api/register", {
-        name,
-        email,
-        password
-      });
+      await axios.post(
+        "https://lost-found-app-1-8s9o.onrender.com/api/register",
+        { name, email, password }
+      );
 
       alert("Registered Successfully");
       window.location.href = "/";

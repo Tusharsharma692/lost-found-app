@@ -7,10 +7,10 @@ function Login() {
 
   const login = async () => {
     try {
-      const res = await axios.post("http://localhost:5000/api/login", {
-        email,
-        password
-      });
+      const res = await axios.post(
+        "https://lost-found-app-1-8s9o.onrender.com/api/login",
+        { email, password }
+      );
 
       localStorage.setItem("token", res.data.token);
       window.location.href = "/dashboard";

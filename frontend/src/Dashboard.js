@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
+const API = "https://lost-found-app-1-8s9o.onrender.com";
+
 function Dashboard() {
   const [items, setItems] = useState([]);
   const [form, setForm] = useState({
@@ -21,7 +23,7 @@ function Dashboard() {
   }, []);
 
   const fetchItems = async () => {
-    const res = await axios.get("http://localhost:5000/api/items");
+    const res = await axios.get(`${API}/api/items`);
     setItems(res.data);
   };
 
@@ -31,18 +33,14 @@ function Dashboard() {
 
   const addItem = async () => {
     if (editingId) {
-      await axios.put(
-        `http://localhost:5000/api/items/${editingId}`,
-        form,
-        { headers: { Authorization: token } }
-      );
+      await axios.put(`${API}/api/items/${editingId}`, form, {
+        headers: { Authorization: token }
+      });
       setEditingId(null);
     } else {
-      await axios.post(
-        "http://localhost:5000/api/items",
-        form,
-        { headers: { Authorization: token } }
-      );
+      await axios.post(`${API}/api/items`, form, {
+        headers: { Authorization: token }
+      });
     }
 
     setForm({
@@ -58,16 +56,14 @@ function Dashboard() {
   };
 
   const deleteItem = async (id) => {
-    await axios.delete(`http://localhost:5000/api/items/${id}`, {
+    await axios.delete(`${API}/api/items/${id}`, {
       headers: { Authorization: token }
     });
     fetchItems();
   };
 
   const searchItems = async () => {
-    const res = await axios.get(
-      `http://localhost:5000/api/items/search?name=${search}`
-    );
+    const res = await axios.get(`${API}/api/items/search?name=${search}`);
     setItems(res.data);
   };
 
